@@ -1,0 +1,34 @@
+const {test,expect}=require('@playwright/test');
+for (const width of [390,1280]) {
+  test('V35.1 trial + no-payment launch gate '+width, async ({page}) => {
+    await page.setViewportSize({width,height:850});
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    await page.goto('http://127.0.0.1:8000/release-candidate.html');
+    await expect(page.getByRole('heading',{name:'보는 순간, 영어로.'})).toBeVisible();
+    const stage=page.locator('#stage');
+    await stage.getByRole('button',{name:'표현 익히기'}).click();
+    await expect(page.locator('#pins')).toBeVisible();
+    await stage.getByRole('button',{name:'어순 배열 시작'}).click();
+    const pool=stage.locator('.unitRow');
+    for (const word of ['my book.','She','took']) await pool.getByRole('button',{name:word,exact:true}).click();
+    await stage.getByRole('button',{name:'확인',exact:true}).click();
+    await expect(page.locator('#status')).toContainText('어순을 다시');
+    await stage.getByRole('button',{name:'다시 배열'}).click();
+    for (const word of ['She','took','my book.']) await pool.getByRole('button',{name:word,exact:true}).click();
+    await stage.getByRole('button',{name:'확인',exact:true}).click();
+    await stage.getByRole('button',{name:'말했어요 · 정답 확인'}).click();
+    await expect(page.locator('#revealedAnswer')).toHaveText('She took my book.');
+    await stage.getByRole('button',{name:'체험 마치기'}).click();
+    await expect(stage).toContainText('체험을 마쳤어요');
+    await expect(page.locator('#purchase-status')).toContainText('결제가 진행되지 않습니다');
+    expect(await page.locator('form[action*="pay"],a[href*="checkout"]').count()).toBe(0);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1)).toBeTruthy();
+    expect(errors).toEqual([]);
+  });
+}
+test('main index is not release candidate',async ({page})=>{
+  await page.goto('http://127.0.0.1:8000/index.html');
+  await expect(page).toHaveTitle('눈트다 | 영어가 말이 되는 순간');
+  await page.goto('http://127.0.0.1:8000/release-candidate.html');
+  await expect(page).toHaveTitle('눈트다 영어 | V35.1 출시 후보 검수');
+});
