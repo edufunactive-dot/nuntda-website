@@ -1,10 +1,10 @@
 name: Release candidate browser gate
 on:
   push:
-    branches: [release-v35-candidate]
+    branches: [release-v35-candidate, adult-conversion-candidate]
   workflow_dispatch:
 concurrency:
-  group: nuntda-review-site
+  group: nuntda-review-site-${{ github.ref }}
   cancel-in-progress: true
 permissions:
   contents: read
