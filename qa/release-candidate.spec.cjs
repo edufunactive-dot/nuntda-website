@@ -55,3 +55,23 @@ for(const width of [360,390,1280])test('adult conversion navigation and readable
 for(const width of [390,1280])test('hero trial destination and actual MP4 playback '+width,async({page})=>{await page.setViewportSize({width,height:850});await page.goto('http://127.0.0.1:8000/release-candidate.html');await page.locator('.hero a[href="#demo"]').click();await expect(page.locator('#stage')).toBeInViewport();expect(new URL(page.url()).pathname).toBe('/release-candidate.html');await expect(page.locator('#stage').getByRole('button',{name:'표현 익히기'})).toBeInViewport();const v=page.locator('#lessons video');await v.scrollIntoViewIfNeeded();await v.evaluate(async el=>{el.muted=true;await el.play()});await expect.poll(()=>v.evaluate(el=>el.currentTime),{timeout:15000}).toBeGreaterThan(1);await v.evaluate(el=>el.pause());});
 
 for(const width of [360,390,768,1280])test('integrated curriculum and purchase layout '+width,async({page})=>{await page.setViewportSize({width,height:850});await page.goto('http://127.0.0.1:8000/release-candidate.html');await expect(page.locator('#curriculum .adultSteps article')).toHaveCount(4);await expect(page.locator('#curriculum .curriculumGrid .tile')).toHaveCount(6);await expect(page.locator('#demo .trialNext a[href="#lessons"]')).toBeVisible();await expect(page.locator('#courses .planFit strong')).toHaveCount(2);for(const a of await page.locator('#courses a[data-course]').all()){const b=await a.boundingBox();expect(b.height).toBeGreaterThanOrEqual(48);expect(b.x).toBeGreaterThanOrEqual(0);expect(b.x+b.width).toBeLessThanOrEqual(width+1);}const faq=page.getByText('무료 체험을 하면 자동으로 결제되나요?',{exact:true});await faq.click();await expect(faq.locator('..')).toContainText('결제 없이 이용');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();});
+
+for(const width of [360,390,768,1280])test('testimonial contrast and enrollment guide '+width,async({page})=>{
+ await page.setViewportSize({width,height:850});
+ await page.goto('http://127.0.0.1:8000/release-candidate.html');
+ const ratios=await page.locator('#results .reviewFeature').evaluate(card=>{
+  const rgb=s=>s.match(/[\d.]+/g).slice(0,3).map(Number);
+  const lum=a=>a.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+  const bg=lum(rgb(getComputedStyle(card).backgroundColor));
+  return ['.reviewIdentity strong','.reviewIdentity p','blockquote','.reviewHighlight','.reviewContext','.caption'].map(sel=>{
+   const e=card.querySelector(sel),style=getComputedStyle(e),fg=lum(rgb(style.color));
+   return {sel,ratio:(Math.max(bg,fg)+.05)/(Math.min(bg,fg)+.05),opacity:Number(style.opacity)};
+  });
+ });
+ for(const r of ratios){expect(r.ratio,r.sel).toBeGreaterThanOrEqual(4.5);expect(r.opacity,r.sel).toBe(1);}
+ const guide=page.locator('#courses .courseGuide');
+ await expect(guide.locator('li')).toHaveCount(3);
+ const columns=await guide.locator('ol').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
+ expect(columns).toBe(width<=760?1:3);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
