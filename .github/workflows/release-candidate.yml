@@ -18,12 +18,15 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save @playwright/test@1.51.1
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium chrome
+      - name: Configure production Chrome browser
+        run: |
+          printf "module.exports = {use:{channel:'chrome'}};\n" > playwright.config.cjs
       - name: Browser tests
         run: |
           python3 -m http.server 8000 > /tmp/nuntda-http.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/release-candidate.html >/dev/null && break; sleep 1; done
-          npx playwright test qa/release-candidate.spec.cjs --workers=1 --reporter=list
+          npx playwright test qa/release-candidate.spec.cjs --workers=1 --reporter=list --browser=chromium
       - name: Package review site
         if: success()
         run: |
