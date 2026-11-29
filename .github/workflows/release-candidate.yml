@@ -21,6 +21,17 @@ jobs:
           python3 -m http.server 8000 > /tmp/nuntda-http.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/release-candidate.html >/dev/null && break; sleep 1; done
           npx playwright test qa/release-candidate.spec.cjs --workers=1 --reporter=list
+      - name: Package review site
+        if: success()
+        run: |
+          mkdir -p review-site
+          cp release-candidate.html review-site/index.html
+          cp -R images audio media review-site/
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: nuntda-review-site
+          path: review-site/
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
