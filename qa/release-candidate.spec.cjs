@@ -75,3 +75,22 @@ for(const width of [360,390,768,1280])test('testimonial contrast and enrollment 
  expect(columns).toBe(width<=760?1:3);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
+
+for(const width of [360,390,768,1280])test('sales typography and curriculum contrast '+width,async({page})=>{
+ await page.setViewportSize({width,height:850});
+ await page.goto('http://127.0.0.1:8000/release-candidate.html');
+ const rows=await page.evaluate(()=>{
+  const lum=s=>s.match(/[\d.]+/g).slice(0,3).map(Number).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+  const selectors=['#curriculum .adultSteps article h3','#curriculum .adultSteps article p','#curriculum .curriculumGrid .tile p','#courses .tile .planFit','#courses .courseGuide .courseNote','#results .reviewContext'];
+  return selectors.flatMap(sel=>Array.from(document.querySelectorAll(sel)).map(e=>{
+   const style=getComputedStyle(e);let a=e;
+   while(a&&['rgba(0, 0, 0, 0)','transparent'].includes(getComputedStyle(a).backgroundColor))a=a.parentElement;
+   const fg=lum(style.color),bg=lum(a?getComputedStyle(a).backgroundColor:'rgb(255,255,255)');
+   return {sel,size:parseFloat(style.fontSize),ratio:(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)};
+  }));
+ });
+ expect(rows.length).toBeGreaterThan(10);
+ for(const r of rows){expect(r.size,r.sel).toBeGreaterThanOrEqual(15);expect(r.ratio,r.sel).toBeGreaterThanOrEqual(4.5);}
+ await expect(page.locator('body')).toHaveCSS('font-size','17px');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
