@@ -31,3 +31,10 @@ Preserve main and existing trial scripts. Review actual rendered PC/mobile journ
 | 무엇을 구매하는가? | Curriculum, course cards, official terms | Clear comparison and direct enrollment |
 
 Durations are hypotheses, not empirically proven optima. Do not add redundant videos solely to fill a slot. Compare actual engagement and verified purchase outcomes, including direct purchase paths. Do not treat manual completion as verified speech success. Preserve original media and existing scripts until targeted implementation and regression testing.
+
+## V1.0 baseline freeze — owner approved direction
+Fixed objective: verified purchase conversion and revenue, with adult learner usability and truthful evidence as guardrails. Fixed differentiation: image shadowing. Fixed journey: curiosity → problem relevance → possibility → contextual demonstration → optional immediate trial → realistic success/next-step expectation → proof → curriculum/value → purchase. This is a flexible journey, not mandatory navigation.
+
+Change control: do not repeatedly redesign the baseline. Changes to core audience, value proposition, journey or approved offer require owner review. Tactical changes to copy, media duration, spacing and placement must identify the customer question, expected next action, evidence, regression impact and measurement plan. Prefer coherent batches over micro-commits. Preserve main, original media, existing trial scripts and verified preview. No new price, offer, production deployment or tracking transmission without applicable approval. Prioritize real mobile usability and verified checkout over cosmetic iteration.
+
+Acceptance: no regression in existing 21 tests; actual rendered desktop/mobile review; distinguish speech success from manual completion; no fabricated testimonials or outcomes. Qualitative 90/100 is an internal target, not a measured conversion rate. Freeze design after acceptance; subsequent changes should be driven by observed issues or measured experiments.
