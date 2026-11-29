@@ -3,6 +3,9 @@ on:
   push:
     branches: [release-v35-candidate]
   workflow_dispatch:
+concurrency:
+  group: nuntda-review-site
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -27,6 +30,8 @@ jobs:
           mkdir -p review-site
           cp release-candidate.html review-site/index.html
           cp -R images audio media review-site/
+          printf 'User-agent: *\nDisallow: /\n' > review-site/robots.txt
+          printf '%s\n' "$GITHUB_SHA" > review-site/revision.txt
       - uses: actions/upload-artifact@v4
         if: success()
         with:
@@ -38,3 +43,21 @@ jobs:
           name: release-candidate-errors
           path: test-results/
           if-no-files-found: ignore
+      - uses: actions/upload-pages-artifact@v3
+        if: success() && vars.ENABLE_REVIEW_PAGES == 'true'
+        with:
+          path: review-site/
+  preview:
+    if: vars.ENABLE_REVIEW_PAGES == 'true' && github.ref == 'refs/heads/release-v35-candidate'
+    needs: browser
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy verified review site
+        id: deployment
+        uses: actions/deploy-pages@v4
