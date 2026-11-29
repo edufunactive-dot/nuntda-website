@@ -4,7 +4,7 @@ for (const width of [390,1280]) {
     await page.setViewportSize({width,height:850});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.goto('http://127.0.0.1:8000/release-candidate.html');
-    await expect(page.getByRole('heading',{name:'보는 순간, 영어로.'})).toBeVisible();
+    await expect(page.getByRole('heading',{name:'아는 영어를, 말하는 영어로.'})).toBeVisible();
     const stage=page.locator('#stage');
     await stage.getByRole('button',{name:'표현 익히기'}).click();
     await expect(page.locator('#pins')).toBeVisible();
@@ -40,3 +40,5 @@ for(const width of [390,1280])test('official course navigation and attribution '
 for(const width of [360,390,1280])test('responsive enrollment cards and reassurance '+width,async({page})=>{await page.setViewportSize({width,height:850});await page.goto('http://127.0.0.1:8000/release-candidate.html');await expect(page.locator('.hero .caption')).toContainText('회원가입 없이');const cards=page.locator('#courses .tile');await expect(cards).toHaveCount(2);const a=await cards.nth(0).boundingBox(),b=await cards.nth(1).boundingBox();if(width<=760){expect(b.y).toBeGreaterThan(a.y+a.height-1)}else{expect(b.x).toBeGreaterThan(a.x);expect(Math.abs(b.y-a.y)).toBeLessThan(2)}expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();});
 
 for(const width of [360,1280])test('interview to free trial '+width,async({page})=>{await page.setViewportSize({width,height:850});await page.route('https://www.youtube-nocookie.com/**',route=>route.fulfill({status:200,body:'Video placeholder for layout test'}));await page.goto('http://127.0.0.1:8000/release-candidate.html');const interview=page.locator('#interview');await expect(interview.locator('iframe')).toHaveAttribute('src',/j-Dm4E1te44/);await interview.getByRole('link',{name:'나도 직접 체험하기'}).click();await expect(page.locator('#stage')).toBeInViewport();await expect(page.locator('#courses .tile')).toHaveCount(2);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();});
+
+test('adult conversion sequence and optional evidence',async({page})=>{await page.goto('http://127.0.0.1:8000/release-candidate.html');await expect(page.locator('.brandProof')).toContainText('12억 원 돌파');await expect(page.locator('.reviewFeature')).toContainText('22강');expect(await page.locator('#lessons').evaluate(e=>!!(e.compareDocumentPosition(document.querySelector('#demo'))&Node.DOCUMENT_POSITION_FOLLOWING))).toBeTruthy();await expect(page.locator('.secondaryCases')).not.toHaveAttribute('open','');await expect(page.locator('#why')).toBeHidden();});
