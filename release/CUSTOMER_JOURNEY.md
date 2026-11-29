@@ -16,3 +16,18 @@ landing_view, trial_start, trial_complete, product_view, course_outbound_72/85: 
 
 ## Release gates
 Preserve main and existing trial scripts. Review actual rendered PC/mobile journey, test 21 existing regressions plus targeted changes, publish only successful source revision. Real device microphone, full audio, checkout and purchase tracking remain separate gates.
+
+## Contextual media placement — owner direction
+영상 수를 줄이는 것 자체가 목표가 아니다. 고객이 궁금해지는 시점에 적절한 분량의 증거를 제시한다. 모든 콘텐츠는 다음 구매 심리의 빌드업이어야 한다. 강제 시청 금지, 체험/상품 바로가기 유지.
+
+| Customer question | Proposed asset | Initial editing hypothesis |
+|---|---|---|
+| 그림만 보고 영어를 한다고? | Hero visual / short demonstration | 5–10 seconds, optional, no forced autoplay audio |
+| 일반인도 가능할까? | Existing street interview j-Dm4E1te44 | 15–30 seconds highlight; retain full video option |
+| 어떻게 배우는가? | Existing representative lesson MP4 | 30–60 seconds, user-controlled |
+| 나도 할 수 있을까? | Existing interactive trial | Immediate access, preserve engine |
+| 긴 문장도 가능할까? | STEP4 lesson excerpt | 15–30 seconds after trial, optional; use matching original image/audio only |
+| 믿을 만한가? | Adult review, education videos, Wadiz evidence | Contextual proof, optional full videos, no invented claims |
+| 무엇을 구매하는가? | Curriculum, course cards, official terms | Clear comparison and direct enrollment |
+
+Durations are hypotheses, not empirically proven optima. Do not add redundant videos solely to fill a slot. Compare actual engagement and verified purchase outcomes, including direct purchase paths. Do not treat manual completion as verified speech success. Preserve original media and existing scripts until targeted implementation and regression testing.
