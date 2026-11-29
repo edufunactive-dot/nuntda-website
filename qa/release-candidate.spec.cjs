@@ -20,6 +20,9 @@ for (const width of [390,1280]) {
     await expect(page.locator('#revealedAnswer')).toHaveText('She took my book.');
     await stage.getByRole('button',{name:'체험 마치기'}).click();
     await expect(stage).toContainText('체험을 마쳤어요');
+    await expect(stage.getByRole('heading',{name:'오늘의 체험을 마쳤어요.'})).toBeInViewport();
+    await expect(stage.getByRole('link',{name:'다음 학습 단계 보기'})).toHaveAttribute('href','#curriculum');
+    await expect(stage).not.toContainText('문장이 정확하게 인식됐어요');
     await expect(page.locator('#purchase-status')).toContainText('직접 결제하지 않습니다');
     expect(await page.locator('form[action*="pay"],a[href*="checkout"]').count()).toBe(0);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1)).toBeTruthy();
