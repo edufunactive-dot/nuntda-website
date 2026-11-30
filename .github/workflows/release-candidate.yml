@@ -27,6 +27,34 @@ jobs:
           python3 -m http.server 8000 > /tmp/nuntda-http.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/release-candidate.html >/dev/null && break; sleep 1; done
           npx playwright test qa/release-candidate.spec.cjs --workers=1 --reporter=list --browser=chromium
+      - name: Capture visual review evidence
+        if: success()
+        run: |
+          mkdir -p visual-review
+          node <<'NODE'
+          const {chromium}=require('@playwright/test');
+          (async()=>{
+            const browser=await chromium.launch({channel:'chrome'});
+            try {
+              for(const width of [390,1280]){
+                const page=await browser.newPage({viewport:{width,height:850},deviceScaleFactor:1});
+                await page.goto('http://127.0.0.1:8000/release-candidate.html',{waitUntil:'domcontentloaded'});
+                await page.evaluate(async()=>{await document.fonts.ready;const imgs=[...document.querySelectorAll('img')].filter(i=>i.getClientRects().length);for(const i of imgs)i.loading='eager';await Promise.all(imgs.map(i=>i.decode().catch(()=>{})));});
+                await page.screenshot({path:'visual-review/'+width+'-landing.png',fullPage:true,animations:'disabled',timeout:30000});
+                for(const id of ['demo','curriculum','courses']){
+                  await page.locator('#'+id).screenshot({path:'visual-review/'+width+'-'+id+'.png',animations:'disabled',timeout:30000});
+                }
+                await page.close();
+              }
+            } finally {await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          NODE
+          printf '%s\n' "$GITHUB_SHA" > visual-review/revision.txt
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: nuntda-visual-review
+          path: visual-review/
       - name: Package review site
         if: success()
         run: |
