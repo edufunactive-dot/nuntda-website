@@ -44,3 +44,12 @@ Website completion and sales launch remain P0; existing customer journey V1.0 an
 
 ## Visual persuasion acceptance — owner direction 2026-11-30
 Keep V1.0 journey and functional boundaries. Each graphic must answer a customer question, show a real differentiator or substantiated proof, and support a clear next action. Benchmark visual craft against existing Nuntda Wadiz creative and leading Korean English education brands; do not copy their assets. Prefer actual textbook art, matching lesson imagery and authentic reviews over generic icons. Award artwork must not imply an official trophy or endorsement beyond verified award facts. Preserve readable HTML text, mobile contrast and loading performance. Review actual desktop/mobile renders before acceptance; no decorative filler or invented efficacy claims. Prioritize method comprehension, curriculum value, trust and purchase clarity. Judge against verified purchase metrics after launch, not subjective design scores alone.
+
+
+## Premium V2 competitor benchmark (2026-11-30)
+Owner direction: match the presentation quality of Yanadoo, SpeakingMax, Brain Study and Realclass while retaining Nuntda identity and the frozen V1.0 customer journey and rubric. No new scoring weights.
+- https://www.yanadoo.co.kr/promotion-landing/tabPackage.html : before/after, staged progress, clear package details. Apply verified adult stories and explicit learning progression.
+- https://www.speakingmax.com/ : motivation, course taxonomy, free level test. Apply real no-login speaking trial and clear course choice; do not promise rewards.
+- https://brain-study.co.kr/wm/intro2.php : image association and translation-free speaking already marketed by competitor. Do not claim image learning is exclusive. Differentiate with Nuntda's numbered scene, ordered chunks, oral repetition and short-to-long progression demonstrated with actual content.
+- https://classic.realclass.co.kr/ : content + teacher + practice presentation, contextual testimonials. Historical service reference, not evidence of current main site's visual quality.
+These are observed messaging patterns, not measured causal conversion results. Current desktop/mobile visual comparison remains required. Preserve trial scripts, media, course links, main and production. Prioritize coherent visual batches over isolated cosmetic edits. No fabricated popularity, performance, price, urgency or app entitlement. Launch gate remains real-device trial and verified purchase path, approved commercial terms and actual conversion measurement.
