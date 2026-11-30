@@ -94,3 +94,23 @@ for(const width of [360,390,768,1280])test('sales typography and curriculum cont
  await expect(page.locator('body')).toHaveCSS('font-size','17px');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
+
+for(const width of [360,390,1280])test('free trial and FAQ readable text '+width,async({page})=>{
+ await page.setViewportSize({width,height:850});
+ await page.goto('http://127.0.0.1:8000/release-candidate.html');
+ const faq=page.getByText('무료 체험을 하면 자동으로 결제되나요?',{exact:true}).locator('..').locator('..');
+ for(const d of await faq.locator('details').all())await d.locator('summary').click();
+ const rows=await page.evaluate(()=>{
+  const lum=s=>s.match(/[\d.]+/g).slice(0,3).map(Number).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+  const faq=Array.from(document.querySelectorAll('summary')).find(e=>e.textContent.includes('무료 체험을 하면 자동으로 결제되나요?')).closest('.wrap');
+  const nodes=[...document.querySelectorAll('#demo .trialMeta,#demo .trialNext p:not(.tag),#demo #stage h3,#demo #stage p'),...faq.querySelectorAll('summary,details p')];
+  return nodes.filter(e=>e.getClientRects().length&&e.textContent.trim()).map(e=>{
+   const st=getComputedStyle(e);let a=e;while(a&&getComputedStyle(a).backgroundColor==='rgba(0, 0, 0, 0)')a=a.parentElement;
+   const fg=lum(st.color),bg=lum(a?getComputedStyle(a).backgroundColor:'rgb(255,255,255)');
+   return {text:e.textContent.slice(0,60),size:parseFloat(st.fontSize),ratio:(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)};
+  });
+ });
+ expect(rows.length).toBeGreaterThanOrEqual(10);
+ for(const r of rows){expect(r.size,r.text).toBeGreaterThanOrEqual(14);expect(r.ratio,r.text).toBeGreaterThanOrEqual(4.5);}
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
